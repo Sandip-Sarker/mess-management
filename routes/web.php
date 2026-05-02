@@ -1,0 +1,26 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return redirect()->route('login');
+});
+
+Route::get('/dashboard', function () {
+    return view('backend.layout.dashboard.index');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Mess Management Routes
+    Route::resource('users', \App\Http\Controllers\UserController::class);
+    Route::resource('meals', \App\Http\Controllers\MealController::class);
+    Route::resource('bazars', \App\Http\Controllers\BazarController::class);
+    Route::resource('bills', \App\Http\Controllers\BillController::class);
+});
+
+require __DIR__.'/auth.php';
