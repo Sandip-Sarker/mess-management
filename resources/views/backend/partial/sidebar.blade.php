@@ -33,9 +33,21 @@
             </a>
         </li>
         <li class="nav-item">
+            <a class="nav-link" href="{{ route('deposits.index') }}">
+                <span class="menu-title">Deposit Tracker</span>
+                <i class="mdi mdi-cash-multiple menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link" href="{{ route('bazars.index') }}">
                 <span class="menu-title">Bazar Tracker</span>
                 <i class="mdi mdi-cart menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('menus.index') }}">
+                <span class="menu-title">Daily Menu</span>
+                <i class="mdi mdi-silverware-variant menu-icon"></i>
             </a>
         </li>
         <li class="nav-item">

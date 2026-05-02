@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Meal;
 use App\Models\Bazar;
 use App\Models\Bill;
+use App\Models\Deposit;
 use Illuminate\Http\Request;
 
 class SummaryController extends Controller
@@ -52,8 +53,8 @@ class SummaryController extends Controller
             // User's total meal cost
             $userMealCost = $userMeals * $mealRate;
 
-            // User's Total Deposit (Bazar)
-            $userDeposit = Bazar::where('user_id', $user->id)
+            // User's Total Deposit (Cash Given)
+            $userDeposit = Deposit::where('user_id', $user->id)
                                 ->whereYear('date', $year)
                                 ->whereMonth('date', $monthNum)
                                 ->sum('amount');

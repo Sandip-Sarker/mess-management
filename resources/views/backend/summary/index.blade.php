@@ -9,10 +9,15 @@
             <i class="mdi mdi-calculator"></i>
         </span> Monthly Mess Summary
     </h3>
-    <form method="GET" action="{{ route('summary.index') }}" class="d-flex align-items-center">
-        <input type="month" name="month" class="form-control me-2" value="{{ $month }}" required>
-        <button type="submit" class="btn btn-gradient-primary btn-sm">Filter</button>
-    </form>
+    <div class="d-flex align-items-center">
+        <form method="GET" action="{{ route('summary.index') }}" class="d-flex align-items-center me-3 d-print-none">
+            <input type="month" name="month" class="form-control me-2" value="{{ $month }}" required>
+            <button type="submit" class="btn btn-gradient-primary btn-sm">Filter</button>
+        </form>
+        <button onclick="window.print()" class="btn btn-outline-dark btn-sm d-print-none">
+            <i class="mdi mdi-printer"></i> Print / Save PDF
+        </button>
+    </div>
 </div>
 
 <div class="row">

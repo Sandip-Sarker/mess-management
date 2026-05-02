@@ -7,9 +7,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::get('/dashboard', function () {
-    return view('backend.layout.dashboard.index');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -21,6 +19,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('meals', \App\Http\Controllers\MealController::class);
     Route::resource('bazars', \App\Http\Controllers\BazarController::class);
     Route::resource('bills', \App\Http\Controllers\BillController::class);
+    Route::resource('deposits', \App\Http\Controllers\DepositController::class);
+    Route::resource('menus', \App\Http\Controllers\MenuController::class);
     Route::get('summary', [\App\Http\Controllers\SummaryController::class, 'index'])->name('summary.index');
 });
 
