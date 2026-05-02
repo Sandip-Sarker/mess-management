@@ -38,7 +38,7 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6',
+            'password' => 'required|min:8',
             'role' => 'required'
         ]);
 
@@ -46,7 +46,8 @@ class UserController extends Controller
         $data['password'] = Hash::make($request->password);
 
         if ($request->hasFile('image')) {
-            $data['image'] = Helper::fileUploadStorage($request->file('image'), 'users', $request->name);
+            $image_name = time() . '_' . $request->file('image')->getClientOriginalName();
+            $data['image'] = Helper::fileUploadStorage($request->file('image'), 'users', $image_name);
         }
 
         User::create($data);
@@ -83,7 +84,8 @@ class UserController extends Controller
             if ($user->image) {
                 Helper::storageDeleteFile($user->image);
             }
-            $data['image'] = Helper::fileUploadStorage($request->file('image'), 'users', $request->name);
+            $image_name = time() . '_' . $request->file('image')->getClientOriginalName();
+            $data['image'] = Helper::fileUploadStorage($request->file('image'), 'users', $image_name);
         }
 
         $user->update($data);

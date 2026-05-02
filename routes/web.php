@@ -21,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('meals', \App\Http\Controllers\MealController::class);
     Route::resource('bazars', \App\Http\Controllers\BazarController::class);
     Route::resource('bills', \App\Http\Controllers\BillController::class);
+    Route::get('summary', [\App\Http\Controllers\SummaryController::class, 'index'])->name('summary.index');
 });
 
 require __DIR__.'/auth.php';

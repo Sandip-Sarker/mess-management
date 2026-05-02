@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bill extends Model
 {
-    //
+    protected $fillable = ['month_year', 'type', 'amount', 'description'];
 }

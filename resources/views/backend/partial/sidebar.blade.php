@@ -45,7 +45,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('summary.index') }}">
                 <span class="menu-title">Month Summary</span>
                 <i class="mdi mdi-calculator menu-icon"></i>
             </a>
