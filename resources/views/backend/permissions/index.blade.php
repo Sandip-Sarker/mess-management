@@ -149,7 +149,7 @@
             <p>Assign granular access control to each role. Changes apply immediately after saving.</p>
         </div>
         <div class="d-flex gap-2 flex-wrap">
-            <span class="badge-role"><i class="mdi mdi-shield-crown"></i> Admin: Full Access</span>
+            <span class="badge-role"><i class="mdi mdi-shield-crown"></i> Admin: Configurable</span>
             <span class="badge-role"><i class="mdi mdi-account-tie"></i> Manager: Configurable</span>
             <span class="badge-role"><i class="mdi mdi-account"></i> Member: Configurable</span>
         </div>
@@ -173,7 +173,7 @@
             $isAdmin = $role === 'Admin';
             $headerClass = $isAdmin ? 'admin-header' : ($role === 'Manager' ? 'manager-header' : 'member-header');
             $icon = $isAdmin ? 'mdi-shield-crown' : ($role === 'Manager' ? 'mdi-account-tie' : 'mdi-account');
-            $subtitle = $isAdmin ? 'Full system access — cannot be restricted' : ($role === 'Manager' ? 'Can manage daily operations' : 'Limited self-service access');
+            $subtitle = $isAdmin ? 'Full system access — all permissions enabled' : ($role === 'Manager' ? 'Can manage daily operations' : 'Limited self-service access');
         @endphp
         <div class="col-md-4">
             <div class="role-card card h-100">
@@ -188,13 +188,9 @@
                             <p class="role-subtitle">{{ $subtitle }}</p>
                         </div>
                     </div>
-                    @if(!$isAdmin)
                     <button type="button" class="btn-select-all" data-role="{{ $role }}">
                         Select All
                     </button>
-                    @else
-                    <span style="font-size:0.78rem;color:rgba(255,255,255,0.75);">🔒 Locked</span>
-                    @endif
                 </div>
 
                 {{-- Permissions per module --}}
@@ -224,28 +220,25 @@
                                 $icon2   = match($label) { 'view'=>'mdi-eye','create'=>'mdi-plus','edit'=>'mdi-pencil','delete'=>'mdi-delete','manage'=>'mdi-cog',default=>'mdi-check' };
                                 $badge   = 'badge-'.$label;
                                 $wrapCls = 'perm-'.$label;
-                                $checked = $isAdmin || in_array($perm, $rolePerms[$role]);
+                                $checked = in_array($perm, $rolePerms[$role]);
                                 $uid     = 'p_'.$role.'_'.str_replace('.','_',$perm);
                             @endphp
                             <div class="col-6">
-                                <label class="toggle-switch {{ $wrapCls }} {{ $isAdmin ? 'disabled-perm' : '' }}" for="{{ $uid }}">
+                                <label class="toggle-switch {{ $wrapCls }}" for="{{ $uid }}">
                                     <input type="checkbox"
                                            id="{{ $uid }}"
                                            name="permissions[{{ $role }}][]"
                                            value="{{ $perm }}"
                                            data-role="{{ $role }}"
                                            class="role-perm-cb"
-                                           {{ $checked ? 'checked' : '' }}
-                                           {{ $isAdmin ? 'disabled' : '' }}>
+                                           {{ $checked ? 'checked' : '' }}>
                                     <div class="toggle-track"></div>
                                     <span class="toggle-label-text">
                                         <span class="perm-badge {{ $badge }}">
                                             <i class="mdi {{ $icon2 }}"></i> {{ ucfirst($label) }}
                                         </span>
                                     </span>
-                                    @if($isAdmin)
-                                    <input type="hidden" name="permissions[{{ $role }}][]" value="{{ $perm }}">
-                                    @endif
+
                                 </label>
                             </div>
                             @endforeach
