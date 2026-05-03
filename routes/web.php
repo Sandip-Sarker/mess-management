@@ -7,6 +7,21 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+Route::get('migrate', function(){
+    $output = shell_exec('cd ' . base_path() . ' && php artisan migrate:fresh --seed --force 2>&1');
+    return '<pre>' . $output . '</pre>';
+});
+
+Route::get('optimize-clear', function(){
+    $output = shell_exec('cd ' . base_path() . ' && php artisan optimize:clear 2>&1');
+    return '<pre>' . $output . '</pre>';
+});
+
+Route::get('storage-link', function(){
+    $output = shell_exec('cd ' . base_path() . ' && php artisan storage:link 2>&1');
+    return '<pre>' . $output . '</pre>';
+});
+
 Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
