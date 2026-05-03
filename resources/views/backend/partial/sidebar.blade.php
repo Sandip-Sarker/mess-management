@@ -62,5 +62,13 @@
                 <i class="mdi mdi-calculator menu-icon"></i>
             </a>
         </li>
+        @if(Auth::user()->role === 'Admin')
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('permissions.index') }}">
+                <span class="menu-title">Role Permissions</span>
+                <i class="mdi mdi-shield-account menu-icon"></i>
+            </a>
+        </li>
+        @endif
     </ul>
 </nav>

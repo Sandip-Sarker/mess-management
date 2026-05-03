@@ -22,6 +22,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('deposits', \App\Http\Controllers\DepositController::class);
     Route::resource('menus', \App\Http\Controllers\MenuController::class);
     Route::get('summary', [\App\Http\Controllers\SummaryController::class, 'index'])->name('summary.index');
+    Route::get('permissions', [\App\Http\Controllers\PermissionController::class, 'index'])->name('permissions.index');
+    Route::post('permissions', [\App\Http\Controllers\PermissionController::class, 'update'])->name('permissions.update');
 });
 
 require __DIR__.'/auth.php';

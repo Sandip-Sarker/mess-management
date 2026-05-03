@@ -1,41 +1,41 @@
 @extends('backend.master')
-
-@section('title', 'Daily Menu Tracker')
-
+@section('title', 'Daily Menu')
 @section('content')
-<div class="page-header">
-    <h3 class="page-title">
-        <span class="page-title-icon bg-gradient-primary text-white me-2">
-            <i class="mdi mdi-silverware-variant"></i>
-        </span> Daily Menu
-    </h3>
+
+<div class="mess-page-header" style="background: linear-gradient(135deg, #fb6340 0%, #fbb140 100%);">
+    <div class="d-flex align-items-center gap-3">
+        <div class="header-icon-box"><i class="mdi mdi-silverware-variant"></i></div>
+        <div>
+            <h3>Daily Menu</h3>
+            <p>Plan and publish what's being cooked each day for the mess</p>
+        </div>
+    </div>
+    <button class="btn-add-new" id="createNewMenu" style="background: rgba(255,255,255,0.25); box-shadow: none; border: 1px solid rgba(255,255,255,0.4);">
+        <i class="mdi mdi-plus"></i> Add Menu
+    </button>
 </div>
 
 <div class="row">
-    <div class="col-lg-12 grid-margin stretch-card">
-        <div class="card">
+    <div class="col-12">
+        <div class="card mess-card">
             <div class="card-body">
-                <div class="d-flex justify-content-between mb-3">
-                    <h4 class="card-title">Weekly / Daily Food Menu</h4>
-                    <button type="button" class="btn btn-gradient-primary btn-sm" id="createNewMenu">
-                        <i class="mdi mdi-plus"></i> Add Menu
-                    </button>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="card-title"><i class="mdi mdi-food-variant text-warning"></i> Food Menu Log</h4>
+                    <span class="text-muted small">Daily breakfast, lunch and dinner plan</span>
                 </div>
-                
                 <div class="table-responsive">
-                    <table class="table table-bordered data-table w-100">
+                    <table class="table data-table w-100">
                         <thead>
                             <tr>
-                                <th>No</th>
+                                <th>#</th>
                                 <th>Date</th>
-                                <th>Breakfast</th>
-                                <th>Lunch</th>
-                                <th>Dinner</th>
-                                <th>Action</th>
+                                <th>☀️ Breakfast</th>
+                                <th>🌤 Lunch</th>
+                                <th>🌙 Dinner</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
-                        </tbody>
+                        <tbody></tbody>
                     </table>
                 </div>
             </div>
@@ -44,41 +44,36 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="ajaxModel" aria-hidden="true">
-    <div class="modal-dialog">
+<div class="modal fade" id="ajaxModel" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="modelHeading"></h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-header" style="background: linear-gradient(135deg, #fb6340, #fbb140) !important;">
+                <h5 class="modal-title" id="modelHeading"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <form id="menuForm" name="menuForm" class="form-horizontal">
+                <form id="menuForm">
                     <input type="hidden" name="menu_id" id="menu_id">
-                    
-                    <div class="form-group mb-3">
-                        <label class="col-sm-12 control-label">Date</label>
-                        <div class="col-sm-12">
-                            <input type="date" id="date" name="date" class="form-control" required value="{{ date('Y-m-d') }}">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="date" name="date" required value="{{ date('Y-m-d') }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">☀️ Breakfast Menu</label>
+                            <input type="text" class="form-control" id="breakfast" name="breakfast" placeholder="e.g. Dim Vaji, Bread, Dal...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">🌤 Lunch Menu</label>
+                            <input type="text" class="form-control" id="lunch" name="lunch" placeholder="e.g. Rice, Fish Curry, Vorta...">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">🌙 Dinner Menu</label>
+                            <input type="text" class="form-control" id="dinner" name="dinner" placeholder="e.g. Rice, Chicken, Dal...">
                         </div>
                     </div>
-
-                    <div class="form-group mb-3">
-                        <label class="control-label">Breakfast</label>
-                        <input type="text" id="breakfast" name="breakfast" class="form-control" placeholder="e.g. Dim Vaji, Dal">
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label class="control-label">Lunch</label>
-                        <input type="text" id="lunch" name="lunch" class="form-control" placeholder="e.g. Rice, Fish, Vorta">
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label class="control-label">Dinner</label>
-                        <input type="text" id="dinner" name="dinner" class="form-control" placeholder="e.g. Rice, Chicken, Dal">
-                    </div>
-      
-                    <div class="col-sm-offset-2 col-sm-10 mt-4">
-                        <button type="submit" class="btn btn-gradient-primary" id="saveBtn" value="create">Save changes</button>
+                    <div class="mt-4">
+                        <button type="submit" class="btn-save w-100" id="saveBtn" style="background: linear-gradient(135deg, #fb6340, #fbb140);">Save Menu</button>
                     </div>
                 </form>
             </div>
@@ -88,115 +83,61 @@
 @endsection
 
 @section('scripts')
-<script type="text/javascript">
-  $(function () {
-      
+<script>
+$(function () {
     var table = $('.data-table').DataTable({
-        processing: true,
-        serverSide: true,
+        processing: true, serverSide: true,
         ajax: "{{ route('menus.index') }}",
         columns: [
-            {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false},
-            {data: 'date', name: 'date'},
-            {data: 'breakfast', name: 'breakfast'},
-            {data: 'lunch', name: 'lunch'},
-            {data: 'dinner', name: 'dinner'},
-            {data: 'action', name: 'action', orderable: false, searchable: false},
+            {data: 'DT_RowIndex', orderable: false, searchable: false},
+            {data: 'date'},
+            {data: 'breakfast'},
+            {data: 'lunch'},
+            {data: 'dinner'},
+            {data: 'action', orderable: false, searchable: false},
         ],
         order: [[1, 'desc']]
     });
-      
+
     $('#createNewMenu').click(function () {
-        $('#saveBtn').val("create-menu");
-        $('#menu_id').val('');
-        $('#menuForm').trigger("reset");
+        $('#menu_id').val(''); $('#menuForm').trigger("reset");
         $('#date').val("{{ date('Y-m-d') }}");
-        $('#modelHeading').html("Add Menu");
-        var myModal = new bootstrap.Modal(document.getElementById('ajaxModel'));
-        myModal.show();
+        $('#modelHeading').html('<i class="mdi mdi-silverware-variant me-2"></i>Add Today\'s Menu');
+        new bootstrap.Modal(document.getElementById('ajaxModel')).show();
     });
-      
+
     $('body').on('click', '.editMenu', function () {
-      var menu_id = $(this).data('id');
-      axios.get('/menus/' + menu_id + '/edit')
-        .then(function (response) {
-            $('#modelHeading').html("Edit Menu");
-            $('#saveBtn').val("edit-menu");
-            
-            var myModal = new bootstrap.Modal(document.getElementById('ajaxModel'));
-            myModal.show();
-            
-            $('#menu_id').val(response.data.id);
-            $('#date').val(response.data.date);
-            $('#breakfast').val(response.data.breakfast);
-            $('#lunch').val(response.data.lunch);
-            $('#dinner').val(response.data.dinner);
-        })
-        .catch(function (error) {
-            toastr.error('Something went wrong!');
-        });
+        axios.get('/menus/' + $(this).data('id') + '/edit').then(function (r) {
+            $('#modelHeading').html('<i class="mdi mdi-silverware-variant me-2"></i>Edit Menu');
+            new bootstrap.Modal(document.getElementById('ajaxModel')).show();
+            $('#menu_id').val(r.data.id); $('#date').val(r.data.date);
+            $('#breakfast').val(r.data.breakfast); $('#lunch').val(r.data.lunch);
+            $('#dinner').val(r.data.dinner);
+        }).catch(() => toastr.error('Something went wrong!'));
     });
-      
+
     $('#menuForm').submit(function (e) {
         e.preventDefault();
-        $('#saveBtn').html('Sending..');
-        
-        var formData = new FormData(this);
-        var menu_id = $('#menu_id').val();
-        var url = menu_id ? '/menus/' + menu_id : '{{ route("menus.store") }}';
-        
-        if(menu_id){
-            formData.append('_method', 'PUT');
-        }
-      
-        axios.post(url, formData)
-          .then(function (response) {
-              $('#menuForm').trigger("reset");
-              $('#ajaxModel').modal('hide');
-              var modal = bootstrap.Modal.getInstance(document.getElementById('ajaxModel'));
-              modal.hide();
+        $('#saveBtn').html('<i class="mdi mdi-loading mdi-spin"></i> Saving...');
+        var fd = new FormData(this), mid = $('#menu_id').val();
+        var url = mid ? '/menus/' + mid : '{{ route("menus.store") }}';
+        if (mid) fd.append('_method', 'PUT');
+        axios.post(url, fd).then(function (r) {
+            bootstrap.Modal.getInstance(document.getElementById('ajaxModel')).hide();
+            table.draw(); toastr.success(r.data.success);
+            $('#saveBtn').html('Save Menu');
+        }).catch(function (e) {
+            $('#saveBtn').html('Save Menu');
+            if (e.response?.status === 422) Object.values(e.response.data.errors).forEach(err => toastr.error(err[0]));
+            else toastr.error('An error occurred.');
+        });
+    });
 
-              table.draw();
-              toastr.success(response.data.success);
-              $('#saveBtn').html('Save changes');
-          })
-          .catch(function (error) {
-              $('#saveBtn').html('Save changes');
-              if(error.response && error.response.status === 422) {
-                  let errors = error.response.data.errors;
-                  for (let key in errors) {
-                      toastr.error(errors[key][0]);
-                  }
-              } else {
-                  toastr.error('An error occurred. Please try again.');
-              }
-          });
-    });
-      
     $('body').on('click', '.deleteMenu', function () {
-        var menu_id = $(this).data("id");
-        
-        Swal.fire({
-            title: 'Are you sure?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                axios.delete('/menus/' + menu_id)
-                .then(function (response) {
-                    table.draw();
-                    Swal.fire('Deleted!', response.data.success, 'success')
-                })
-                .catch(function (error) {
-                    Swal.fire('Error!', 'Something went wrong.', 'error')
-                });
-            }
-        })
+        var id = $(this).data("id");
+        Swal.fire({ title: 'Delete this menu?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#f5365c', confirmButtonText: 'Yes, delete!' })
+        .then(r => { if (r.isConfirmed) { axios.delete('/menus/' + id).then(res => { table.draw(); Swal.fire('Deleted!', res.data.success, 'success'); }); }});
     });
-      
-  });
+});
 </script>
 @endsection
